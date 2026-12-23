@@ -2,32 +2,21 @@ import { strict as assert } from 'node:assert'
 import { createHash } from 'node:crypto'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { join, relative, resolve } from 'node:path'
-import { commands, inviteUrl, siteUrl } from '../shared/content'
+import { siteUrl } from '../shared/content'
 
 const root = resolve('.output/public')
 const html = await readFile(join(root, 'index.html'), 'utf8')
-assert.match(html, /<h1[\s>]/, 'Missing prerendered heading')
-assert(html.includes('Your games.'), 'Missing homepage content')
-assert(html.includes(inviteUrl), 'Missing invite')
+assert(html.includes('id="__nuxt"'), 'Missing SPA mount')
+assert(html.includes('data-ssr="false"') && !html.includes('<h1'), 'Expected client rendering')
 assert(html.includes(`rel="canonical" href="${siteUrl}/"`), 'Missing canonical')
-for (const command of commands)
-	assert(html.includes(command.name), `Missing command: ${command.name}`)
-assert.equal((html.match(/disabled/g) ?? []).length >= 2, true, 'Paid plans must be disabled')
-assert(!html.includes('/_ipx/'), 'Runtime image processing is forbidden')
-assert(!html.includes('Internal Server Error'), 'Error page exported')
-assert(
-	html.indexOf('id="demo"') < html.indexOf('id="stats"') &&
-		html.indexOf('id="stats"') < html.indexOf('id="features"'),
-	'Stats must appear between demo and features',
-)
-for (const label of ['Streams', 'Streamers', 'Categories', 'Discord Servers'])
-	assert(html.includes(label), `Missing stats label: ${label}`)
+const entry = html.match(/<script[^>]+src="\/(_nuxt\/[^"]+\.js)"/)?.[1]
+assert(entry, 'Missing Nuxt entry script')
 const styles = [...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*>/g)]
 	.map((match) => match[0])
 	.join('')
 await writeFile(
 	join(root, '404.html'),
-	`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#101019"><title>Page not found — Streamkist</title>${styles}</head><body><main class="shell invite-section"><p class="error-code">404 / Page not found</p><h1 style="font-size:clamp(40px,8vw,100px);margin:40px 0">This stream took<br>a different turn.</h1><p class="muted" style="margin-bottom:30px">The page you requested could not be found.</p><a href="/" class="button">Back to Streamkist</a></main></body></html>\n`,
+	`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#101019"><link rel="icon" href="/favicon.svg?v=2"><title>Page not found — Streamkist</title>${styles}</head><body><main class="shell"><p class="error-code">404 / Page not found</p><h1 style="font-size:clamp(40px,8vw,100px);margin:40px 0">This stream took<br>a different turn.</h1><p class="muted" style="margin-bottom:30px">The page you requested could not be found.</p><a href="/" class="button">Back to Streamkist</a></main></body></html>\n`,
 )
 const files: Record<string, string> = {}
 async function collect(directory: string) {
@@ -42,8 +31,10 @@ async function collect(directory: string) {
 	}
 }
 await collect(root)
+assert(files[entry], 'Missing client entry asset')
 for (const asset of [
-	'favicon.avif',
+	'logo.svg',
+	'favicon.svg',
 	'stream-preview.avif',
 	'social-preview.png',
 	'robots.txt',
@@ -57,6 +48,6 @@ assert(
 )
 await writeFile(
 	join(root, 'release-manifest.json'),
-	`${JSON.stringify({ formatVersion: 1, revision: process.env.GITHUB_SHA ?? 'local', generatedAt: new Date().toISOString(), routes: ['/'], files }, null, 2)}\n`,
+	`${JSON.stringify({ formatVersion: 1, spa: true, revision: process.env.GITHUB_SHA ?? 'local', generatedAt: new Date().toISOString(), routes: ['/', '/stats/'], files }, null, 2)}\n`,
 )
-console.log(`Verified static homepage, 404, and ${Object.keys(files).length} release files.`)
+console.log(`Verified SPA shell, 404, and ${Object.keys(files).length} release files.`)

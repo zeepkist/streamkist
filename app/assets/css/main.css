@@ -102,7 +102,7 @@ button:focus-visible {
 	border-radius: 10px;
 }
 .wordmark .brand-mark {
-	width: 66px;
+	width: auto;
 	height: 33px;
 }
 .button {
@@ -151,16 +151,6 @@ button:focus-visible {
 	color: #aaa8bc;
 	box-shadow: none;
 	transform: none;
-}
-.text-link {
-	display: inline-flex;
-	gap: 25px;
-	align-items: center;
-	font-size: 14px;
-	transition: color 180ms;
-}
-.text-link:hover {
-	color: #c3a0ff;
 }
 .skip-link {
 	position: fixed;
@@ -241,15 +231,22 @@ button:focus-visible {
 	font-size: 15px;
 	line-height: 1.5;
 }
-.hero-actions {
-	display: flex;
-	flex-direction: column;
-	align-items: start;
-	gap: 18px;
-	padding-bottom: 5px;
+.hero-support {
+	display: grid;
+	flex: none;
+	gap: 12px;
+	font-size: 19px;
+	letter-spacing: -0.02em;
 }
-.hero-actions .text-link {
-	padding-left: 3px;
+.hero-support .button {
+	justify-content: center;
+	gap: 10px;
+	padding: 13px 20px;
+	border-color: var(--brand);
+	background: #9254ff1a;
+}
+.hero-support .button:hover {
+	background: #8245ec;
 }
 .section-heading {
 	display: flex;
@@ -872,108 +869,6 @@ button:focus-visible {
 	font-size: 12px;
 	line-height: 1.8;
 }
-.pricing-section {
-	padding-block: 45px 100px;
-}
-.pricing-grid {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 20px;
-}
-.plan {
-	position: relative;
-	border: 1px solid #ffffff20;
-	border-radius: 9px;
-	padding: 28px;
-	background: linear-gradient(145deg, #ffffff03, transparent);
-}
-.plan-extra {
-	border-color: #9254ff65;
-	background: linear-gradient(145deg, #9254ff12, transparent 70%);
-}
-.plan-top {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 10px;
-}
-.plan h3 {
-	font-size: 23px;
-	font-weight: 650;
-}
-.plan-badge {
-	font-size: 8px;
-	letter-spacing: 0.08em;
-	color: #c0acd9;
-	background: #9254ff13;
-	padding: 5px 7px;
-	border-radius: 3px;
-}
-.plan-price {
-	font-size: 60px;
-	font-weight: 650;
-	letter-spacing: -0.06em;
-	margin-top: 34px;
-	line-height: 1.2;
-}
-.plan-price span {
-	font-size: 13px;
-	color: #aaa8bc;
-	font-weight: 400;
-	letter-spacing: 0;
-	margin-left: 9px;
-}
-.plan-games {
-	font-size: 16px;
-	margin-block: 27px 21px;
-}
-.plan-games strong {
-	font-weight: 650;
-}
-.plan .button {
-	width: 100%;
-	font-size: 12px;
-	padding: 13px 17px;
-	justify-content: center;
-	gap: 12px;
-	min-height: 48px;
-}
-.plan-features {
-	list-style: none;
-	padding: 23px 0 0;
-	margin: 25px 0 0;
-	border-top: 1px solid var(--line);
-	display: grid;
-	gap: 13px;
-	font-size: 12px;
-	color: #cbc6d7;
-}
-.plan-features li {
-	display: flex;
-	gap: 11px;
-}
-.plan-features strong {
-	color: var(--foreground);
-	font-weight: 650;
-}
-.pricing-note {
-	text-align: center;
-	margin-top: 25px;
-	font-size: 11px;
-}
-.invite-section {
-	position: relative;
-	text-align: center;
-	padding-block: 90px 110px;
-	background: radial-gradient(ellipse at 50% 60%, #9254ff0f, transparent 65%);
-}
-.invite-section h2 {
-	font-size: clamp(48px, 7vw, 100px);
-	font-weight: 650;
-	line-height: 1;
-	letter-spacing: -0.055em;
-	margin-block: 25px 38px;
-}
 .site-footer {
 	border-top: 1px solid var(--line);
 	padding-block: 34px 25px;
@@ -986,7 +881,7 @@ button:focus-visible {
 	font-size: 20px;
 }
 .site-footer .wordmark .brand-mark {
-	width: 54px;
+	width: auto;
 	height: 27px;
 }
 .site-footer > .micro:not(.footer-disclaimer) {
@@ -1053,13 +948,6 @@ button:focus-visible {
 	.discord-window {
 		grid-template-columns: 55px 165px minmax(0, 1fr);
 	}
-	.plan {
-		padding: 23px;
-	}
-	.plan-top {
-		align-items: start;
-		flex-direction: column;
-	}
 	.feature-grid {
 		gap: 25px;
 	}
@@ -1087,7 +975,7 @@ button:focus-visible {
 		gap: 8px;
 	}
 	.wordmark .brand-mark {
-		width: 56px;
+		width: auto;
 		height: 28px;
 	}
 	.button-small {
@@ -1188,12 +1076,10 @@ button:focus-visible {
 		margin-left: auto;
 	}
 	.features-section,
-	.commands-section,
-	.pricing-section {
+	.commands-section {
 		padding-block: 35px 55px;
 	}
-	.feature-grid,
-	.pricing-grid {
+	.feature-grid {
 		grid-template-columns: 1fr;
 		gap: 25px;
 	}
@@ -1217,25 +1103,6 @@ button:focus-visible {
 	}
 	.command-copy h3 {
 		font-size: 19px;
-	}
-	.plan {
-		padding: 27px;
-	}
-	.plan-top {
-		flex-direction: row;
-		align-items: center;
-	}
-	.plan-price {
-		margin-top: 23px;
-	}
-	.pricing-note {
-		text-align: left;
-	}
-	.invite-section {
-		padding-block: 55px 70px;
-	}
-	.invite-section h2 {
-		font-size: clamp(40px, 9vw, 65px);
 	}
 	.site-footer {
 		gap: 20px;

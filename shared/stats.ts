@@ -9,7 +9,7 @@ export const statsLabels = [
 	{ key: 'streams', label: 'Streams' },
 	{ key: 'streamers', label: 'Streamers' },
 	{ key: 'categories', label: 'Categories' },
-	{ key: 'guilds', label: 'Discord Servers' },
+	{ key: 'guilds', label: 'Discord servers' },
 ] as const
 
 const integerFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })

@@ -6,10 +6,12 @@ import { inviteUrl } from '~~/shared/content'
 <template>
 	<header class="site-header">
 		<div class="shell header-inner">
-			<a href="#" class="wordmark" aria-label="Streamkist home"><BrandMark />Streamkist</a>
+			<NuxtLink to="/" class="wordmark" aria-label="Streamkist home"
+				><BrandMark />Streamkist</NuxtLink
+			>
 			<nav aria-label="Main navigation">
-				<a href="#demo">See it live</a><a href="#commands">Commands</a
-				><a href="#pricing">Pricing</a>
+				<NuxtLink to="/#demo">See it live</NuxtLink><NuxtLink to="/#commands">Commands</NuxtLink
+				><NuxtLink to="/stats/">Statistics</NuxtLink>
 			</nav>
 			<a :href="inviteUrl" class="button button-small button-discord"
 				><IconBrandDiscord :size="20" aria-hidden="true" />Add to Discord</a

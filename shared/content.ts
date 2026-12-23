@@ -48,37 +48,7 @@ export const features = [
 	},
 ] as const
 
-export const planFeatures = [
-	'Twitch notifications',
-	'Stream previews',
-	'Current & peak viewers',
-	'Updating stream cards',
-	'Stream history',
-	'Watch management',
-] as const
-export const plans = [
-	{
-		name: 'Free',
-		price: 0,
-		games: 1,
-		concurrentStreams: 15,
-		available: true,
-	},
-	{
-		name: 'Extra',
-		price: 2,
-		games: 3,
-		concurrentStreams: 30,
-		available: false,
-	},
-	{
-		name: 'Plus',
-		price: 4,
-		games: 5,
-		concurrentStreams: 30,
-		available: false,
-	},
-] as const
+export const donationUrl = 'https://ko-fi.com/wopian'
 
 export const demoStages = [
 	'Set up',

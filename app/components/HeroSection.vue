@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { IconArrowDown, IconBrandDiscord } from '@tabler/icons-vue'
-import { inviteUrl } from '~~/shared/content'
+import { IconHeart } from '@tabler/icons-vue'
+import { donationUrl } from '~~/shared/content'
 </script>
 
 <template>
@@ -15,14 +15,13 @@ import { inviteUrl } from '~~/shared/content'
 					<p class="hero-description">
 						Showcase your game’s Twitch streaming community in your Discord server.
 					</p>
-					<p class="hero-plan">Free forever for 1 category.</p>
+					<p class="hero-plan">Free forever. One Twitch category per Discord server.</p>
 				</div>
-				<div class="hero-actions">
-					<a :href="inviteUrl" class="button button-discord"
-						><IconBrandDiscord :size="20" aria-hidden="true" />Add to Discord</a
-					><a href="#demo" class="text-link"
-						>See how it works <IconArrowDown :size="18" aria-hidden="true"
-					/></a>
+				<div class="hero-support">
+					<strong>Keep Streamkist free.</strong>
+					<a class="button button-outline" :href="donationUrl">
+						<IconHeart :size="19" aria-hidden="true" />Support on Ko-fi
+					</a>
 				</div>
 			</div>
 		</div>

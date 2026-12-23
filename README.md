@@ -13,7 +13,15 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Edit homepage sections in `app/components/` and commands, pricing, and demo fixtures in `shared/content.ts`.
+Edit homepage sections in `app/components/` and commands, donations, and demo fixtures in `shared/content.ts`.
+
+## Public statistics
+
+Open `/stats/` for the current UTC month. Share a category with `/category/zeepkist?period=2025-02&metric=peak` or a streamer with `/streamer/wopian?period=all`. Use a four-digit year for annual rankings.
+
+The static site reads `/streamkist/discovery` for rankings and `/streamkist/live` for active announcements. Live cards refresh on navigation or tab return. Peak viewers use the highest observed viewer count for one livestream, regardless of how many servers received the announcement.
+
+Apply the ZeepCentraal Diesel migration `20261222010000_streamkist_announcements` before deploying the API and then the site. Earlier history uses the original watch and reservation time for delivered messages. Later Discord edits may have overwritten evidence of category changes.
 
 ## Checks
 
@@ -39,7 +47,7 @@ bun run build
 bun run preview
 ```
 
-Build output: **`.output/public`**, including prerendered HTML, assets, `404.html`, and a SHA-256 release manifest. Serve the entire directory with a static web server. Unknown paths must return `404.html` with HTTP status 404.
+Build output: **`.output/public`**, including a client-rendered Nuxt SPA shell, assets, `404.html`, and a SHA-256 release manifest. Serve the entire directory with a static web server. Serve `index.html` for extensionless routes, including `/stats/`. Keep missing files and `/_nuxt/` requests out of the fallback. JavaScript is required.
 
 Development runs at `http://localhost:5000`; preview uses `http://127.0.0.1:5000`. Override preview port with `PORT`. With preview running, check HTTP output in another terminal:
 

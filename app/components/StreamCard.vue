@@ -31,7 +31,7 @@ const peak = computed(() => (props.stage >= 3 ? demoStream.peak : demoStream.ini
 					<strong>Time live</strong>
 					{{
 						inactive
-							? `${stopped ? '24m' : demoStream.duration} · Finished just now`
+							? `${stopped ? '24m' : demoStream.duration}, finished just now`
 							: 'Started 24 minutes ago'
 					}}
 				</p>

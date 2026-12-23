@@ -4,9 +4,10 @@ import { IconArrowUpRight } from '@tabler/icons-vue'
 
 <template>
 	<footer class="site-footer shell">
-		<a href="#" class="wordmark"><BrandMark />Streamkist</a>
+		<NuxtLink to="/" class="wordmark"><BrandMark />Streamkist</NuxtLink>
 		<nav aria-label="Footer">
-			<a href="#commands">Commands</a><a href="#pricing">Pricing</a
+			<NuxtLink to="/#commands">Commands</NuxtLink><NuxtLink to="/stats/">Statistics</NuxtLink
+			><a href="https://ko-fi.com/wopian">Ko-fi</a
 			><a href="https://zeepki.st"
 				>ZeepCentraal <IconArrowUpRight :size="16" aria-hidden="true"
 			/></a>
