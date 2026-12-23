@@ -7,7 +7,7 @@ describe('historical stats presentation', () => {
 			'Streams',
 			'Streamers',
 			'Categories',
-			'Discord Servers',
+			'Discord servers',
 		])
 	})
 	test.each([

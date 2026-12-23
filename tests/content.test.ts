@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { commandSubmitAt, commandTypingFrame, setupDuration } from '../shared/command-typing'
-import { commands, inviteUrl, planFeatures, plans } from '../shared/content'
+import { commands, donationUrl, inviteUrl } from '../shared/content'
 import { canAdvance, nextStage } from '../shared/playback'
 
 describe('public content contracts', () => {
@@ -17,14 +17,8 @@ describe('public content contracts', () => {
 			'Everyone',
 		])
 	})
-	test('preserves plan prices, category quotas, and concurrent stream limits', () => {
-		expect(plans.map((plan) => [plan.name, plan.price, plan.games, plan.available])).toEqual([
-			['Free', 0, 1, true],
-			['Extra', 2, 3, false],
-			['Plus', 4, 5, false],
-		])
-		expect(planFeatures).toHaveLength(6)
-		expect(plans.map((plan) => plan.concurrentStreams)).toEqual([15, 30, 30])
+	test('links to donations and Discord', () => {
+		expect(donationUrl).toBe('https://ko-fi.com/wopian')
 		expect(new URL(inviteUrl).searchParams.get('client_id')).toBe('1324441059983495240')
 	})
 })

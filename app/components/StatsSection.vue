@@ -18,8 +18,8 @@ const items = computed(() =>
 	statsLabels.map(({ key, label }) => ({
 		key,
 		label,
-		animated: data.value ? formatStatCount(data.value[key], progress.value) : '—',
-		final: data.value ? fullCountFormat.format(data.value[key]) : 'Unavailable',
+		animated: data.value?.[key] != null ? formatStatCount(data.value[key], progress.value) : '—',
+		final: data.value?.[key] != null ? fullCountFormat.format(data.value[key]) : 'Unavailable',
 	})),
 )
 </script>
@@ -29,7 +29,7 @@ const items = computed(() =>
 		id="stats"
 		ref="viewport"
 		class="stats-section shell"
-		aria-label="Streamkist statistics"
+		aria-label="All-time totals"
 		:aria-busy="status === 'idle' || status === 'pending'"
 	>
 		<dl class="stats-grid">

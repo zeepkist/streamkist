@@ -4,16 +4,16 @@ useScrollReveal()
 
 <template>
 	<div>
-		<a class="skip-link" href="#main">Skip to content</a>
+		<NuxtLink class="skip-link" to="#main">Skip to content</NuxtLink>
 		<SiteHeader />
 		<main id="main" tabindex="-1">
 			<HeroSection />
 			<DiscordDemo />
 			<StatsSection />
+			<DiscoveryPanel home />
 			<FeaturesSection />
 			<CommandsSection />
-			<PricingSection />
-			<InviteSection />
+			<SupportSection />
 		</main>
 		<SiteFooter />
 	</div>

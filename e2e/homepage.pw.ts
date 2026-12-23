@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 	)
 })
 
-test('homepage hydrates, loads DINish, and keeps purchases disabled', async ({ page }) => {
+test('homepage renders, loads DINish, and links to Ko-fi', async ({ page }) => {
 	const errors: string[] = []
 	page.on('pageerror', (error) => errors.push(error.message))
 	page.on('console', (message) => {
@@ -17,13 +17,13 @@ test('homepage hydrates, loads DINish, and keeps purchases disabled', async ({ p
 	})
 	await page.goto('/')
 	await expect(page.getByRole('heading', { level: 1 })).toContainText('Your games.')
-	await expect(page.getByRole('button', { name: 'Coming Soon', exact: true })).toHaveCount(2)
-	for (const button of await page.getByRole('button', { name: 'Coming Soon', exact: true }).all())
-		await expect(button).toBeDisabled()
-	for (const link of await page.getByRole('link', { name: /Add.*Discord/ }).all())
-		await expect(link).toHaveAttribute('href', inviteUrl)
-	await expect(page.getByText('15 concurrent streams per server', { exact: true })).toHaveCount(1)
-	await expect(page.getByText('30 concurrent streams per server', { exact: true })).toHaveCount(2)
+	await expect(page.locator('#support a')).toHaveAttribute('href', 'https://ko-fi.com/wopian')
+	await expect(page.locator('.hero a')).toHaveAttribute('href', 'https://ko-fi.com/wopian')
+	await expect(page.locator('.hero')).toContainText('Keep Streamkist free.')
+	await expect(page.getByText('See how it works')).toHaveCount(0)
+	const invite = page.getByRole('link', { name: 'Add to Discord' })
+	await expect(invite).toHaveCount(1)
+	await expect(invite).toHaveAttribute('href', inviteUrl)
 	await expect(page.getByText('minimum-viewers', { exact: true })).toBeVisible()
 	await expect(page.getByText('allow-category-switches', { exact: true })).toBeVisible()
 	await page.evaluate(() => document.fonts.ready)
@@ -47,17 +47,7 @@ test('homepage hydrates, loads DINish, and keeps purchases disabled', async ({ p
 	expect(errors).toEqual([])
 })
 
-test('demo hides messages before hydration and starts with an empty channel', async ({ page }) => {
-	// Keep CSS and SSR markup available while the application scripts are blocked.
-	await page.route('**/_nuxt/*.js', (route) => route.abort())
-	await page.goto('/')
-	await page.locator('.discord-window').scrollIntoViewIfNeeded()
-	await expect(page.locator('.user-message')).toBeHidden()
-	await expect(page.locator('.bot-message')).toBeHidden()
-	await expect(page.locator('.stream-card')).toBeHidden()
-	await expect(page.getByRole('button', { name: 'Replay' })).toHaveCount(0)
-
-	await page.unroute('**/_nuxt/*.js')
+test('demo starts with an empty channel', async ({ page }) => {
 	await page.goto('/')
 	await expect(page.getByRole('button', { name: 'Set up' })).toHaveAttribute('aria-pressed', 'true')
 	await expect(page.locator('.user-message')).toBeHidden()
@@ -291,16 +281,12 @@ test('mobile and desktop geometry has no horizontal overflow; keyboard links wor
 	await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
 })
 
-test('homepage remains useful without JavaScript', async ({ browser }) => {
-	const context = await browser.newContext({ javaScriptEnabled: false })
-	const page = await context.newPage()
-	await page.goto('http://127.0.0.1:4173/')
-	await expect(page.getByRole('heading', { level: 1 })).toContainText('Your games.')
-	await expect(page.locator('.stream-card')).toBeVisible()
-	await expect(page.locator('.stream-card')).toContainText('Streaming Zeepkist on Twitch')
-	await expect(page.locator('#commands')).toContainText('/add-stream-channel')
-	await expect(page.locator('#pricing')).toContainText('£4')
-	await page.getByRole('link', { name: 'Pricing', exact: true }).first().click()
-	await expect(page.locator('#pricing')).toBeInViewport()
-	await context.close()
+test('direct links serve the same client-rendered shell', async ({ request }) => {
+	const root = await request.get('/')
+	const stats = await request.get('/category/zeepkist')
+	expect(stats.status()).toBe(200)
+	const html = await root.text()
+	expect(await stats.text()).toBe(html)
+	expect(html).toContain('id="__nuxt"')
+	expect(html).not.toContain('id="hero-title"')
 })

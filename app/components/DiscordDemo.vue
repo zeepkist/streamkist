@@ -105,7 +105,7 @@ onMounted(() => {
 										Now tracking <strong>Zeepkist</strong> Twitch streams in
 										<strong>#streams</strong>
 									</p>
-									<p class="micro muted">Minimum viewers: 0 · Allow category switches: false</p>
+									<p class="micro muted">Minimum viewers: 0. Allow category switches: false</p>
 									<span class="micro muted">Only you can see this</span>
 								</div>
 								<StreamCard

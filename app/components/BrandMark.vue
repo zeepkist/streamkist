@@ -6,8 +6,8 @@ defineProps<{ avatar?: boolean }>()
 	<img
 		class="brand-mark"
 		:class="{ 'brand-avatar': avatar }"
-		src="/favicon.avif"
-		:width="avatar ? 40 : 80"
+		src="/logo.svg?v=2"
+		width="40"
 		height="40"
 		alt=""
 		aria-hidden="true"

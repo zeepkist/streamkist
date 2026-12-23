@@ -18,10 +18,14 @@ test('stats sit below demo, count together once, and preserve suffixes', async (
 		'Streams',
 		'Streamers',
 		'Categories',
-		'Discord Servers',
+		'Discord servers',
 	])
 	expect(await section.evaluate((element) => element.previousElementSibling?.id)).toBe('demo')
-	expect(await section.evaluate((element) => element.nextElementSibling?.id)).toBe('features')
+	expect(
+		await section.evaluate((element) =>
+			element.nextElementSibling?.classList.contains('discovery'),
+		),
+	).toBe(true)
 	await section.scrollIntoViewIfNeeded()
 	await page.clock.runFor(400)
 	await expect(numbers.nth(0)).not.toHaveText('0.00M')

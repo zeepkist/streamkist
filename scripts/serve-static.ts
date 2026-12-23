@@ -16,6 +16,9 @@ const server = Bun.serve({
 		}
 		if (path !== root && !path.startsWith(root + sep))
 			return new Response('Forbidden', { status: 403 })
+		// Match the Streamkist Caddy fallback without serving HTML for missing assets.
+		if (!url.pathname.startsWith('/_nuxt/') && !url.pathname.includes('.'))
+			path = join(root, 'index.html')
 		const info = await stat(path).catch(() => null)
 		if (info?.isDirectory()) {
 			if (!url.pathname.endsWith('/')) {
